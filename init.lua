@@ -1,7 +1,15 @@
 local vim = vim
-local Plug = vim.fn['plug#']
-home = os.getenv("HOME")
+local home = os.getenv("HOME")
 package.path = home .. "/.config/nvim/?.lua;" .. package.path
+
+-- Auto-bootstrap vim-plug if not installed
+local plug_path = vim.fn.stdpath('data') .. '/site/autoload/plug.vim'
+if vim.fn.empty(vim.fn.glob(plug_path)) > 0 then
+  vim.fn.system({'curl', '-fLo', plug_path, '--create-dirs', 'https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'})
+  vim.cmd('autocmd VimEnter * PlugInstall --sync | source $MYVIMRC')
+end
+
+local Plug = vim.fn['plug#']
 
 vim.call('plug#begin')
 
@@ -23,6 +31,8 @@ Plug('nvim-lua/plenary.nvim')
 Plug('nvim-telescope/telescope.nvim', { ['tag'] = '0.1.4' })
 Plug('ibhagwan/fzf-lua', {['branch'] = 'main'})
 Plug('akinsho/toggleterm.nvim')
+Plug('folke/trouble.nvim')
+Plug('mrjones2014/smart-splits.nvim')
 
 vim.call('plug#end')
 
@@ -37,4 +47,3 @@ require"cmp_config"
 require"combinations"
 require"telescope_config"
 require"toggleterm_config"
-

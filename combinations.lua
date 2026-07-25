@@ -1,21 +1,40 @@
-local keymap = vim.api.nvim_set_keymap
-local default_opts = {noremap = true, silent = true}
+local keymap = vim.keymap.set
+local opts = { noremap = true, silent = true }
 
--- cmd+s: save file
-keymap("n", "<Char-0xAA>", "<cmd>write<cr>", default_opts)
--- cmd+e: scroll down
-keymap("n", "<Char-0xAB>", "<C-e>", default_opts)
--- cmd+y: scroll up
-keymap("n", "<Char-0xAC>", "<C-y>", default_opts)
--- cmd+h: prev tab
-keymap("n", "<Char-0xAD>", "<cmd>BufferPrevious<cr>", default_opts)
--- cmd+l: next tab
-keymap("n", "<Char-0xAE>", "<cmd>BufferNext<cr>", default_opts)
--- cmd+w: close current tab
-keymap("n", "<Char-0xAF>", "<cmd>BufferClose<cr>", default_opts)
--- cmd+t: toggle file tree to current file
-keymap("n", "<Char-0xA1>", "<cmd>NvimTreeFindFile<cr>", default_opts)
--- cmd+[: open trouble
-keymap("n", "<Char-0xA2>", "<cmd>Trouble diagnostics toggle<cr>", default_opts)
--- cmd+]: close trouble
-keymap("n", "<Char-0xA3>", "<cmd>TroubleClose<cr>", default_opts)
+-- Seamless WezTerm / Neovim pane navigation via smart-splits
+local has_smart_splits, smart_splits = pcall(require, 'smart-splits')
+if has_smart_splits then
+  keymap('n', '<C-h>', smart_splits.move_cursor_left, opts)
+  keymap('n', '<C-j>', smart_splits.move_cursor_down, opts)
+  keymap('n', '<C-k>', smart_splits.move_cursor_up, opts)
+  keymap('n', '<C-l>', smart_splits.move_cursor_right, opts)
+else
+  keymap('n', '<C-h>', '<C-w>h', opts)
+  keymap('n', '<C-j>', '<C-w>j', opts)
+  keymap('n', '<C-k>', '<C-w>k', opts)
+  keymap('n', '<C-l>', '<C-w>l', opts)
+end
+
+-- File operations
+keymap('n', '<leader>w', '<cmd>write<cr>', { desc = 'Save file', table.unpack(opts) })
+keymap('n', '<leader>e', '<cmd>NvimTreeToggle<cr>', { desc = 'Toggle file explorer' })
+keymap('n', '<leader>tf', '<cmd>NvimTreeFindFile<cr>', { desc = 'Find file in tree' })
+
+-- Buffer Navigation (Barbar)
+keymap('n', '[b', '<cmd>BufferPrevious<cr>', opts)
+keymap('n', ']b', '<cmd>BufferNext<cr>', opts)
+keymap('n', '<leader>bd', '<cmd>BufferClose<cr>', opts)
+
+-- Trouble Diagnostics
+keymap('n', '<leader>xx', '<cmd>Trouble diagnostics toggle<cr>', { desc = 'Toggle diagnostics' })
+
+-- Hex character compatibility bindings for GUI/Mac terminals
+keymap('n', '<Char-0xAA>', '<cmd>write<cr>', opts)
+keymap('n', '<Char-0xAB>', '<C-e>', opts)
+keymap('n', '<Char-0xAC>', '<C-y>', opts)
+keymap('n', '<Char-0xAD>', '<cmd>BufferPrevious<cr>', opts)
+keymap('n', '<Char-0xAE>', '<cmd>BufferNext<cr>', opts)
+keymap('n', '<Char-0xAF>', '<cmd>BufferClose<cr>', opts)
+keymap('n', '<Char-0xA1>', '<cmd>NvimTreeFindFile<cr>', opts)
+keymap('n', '<Char-0xA2>', '<cmd>Trouble diagnostics toggle<cr>', opts)
+keymap('n', '<Char-0xA3>', '<cmd>Trouble diagnostics toggle<cr>', opts)
