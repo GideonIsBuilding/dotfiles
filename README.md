@@ -132,7 +132,7 @@ For quick navigation and operations, standard modifier keybinds are configured u
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/your-username/dotfiles.git ~/dotfiles
+   git clone https://github.com/GideonIsBuilding/dotfiles.git ~/dotfiles
    ```
 
 2. **Symlink configuration directories**:
