@@ -16,7 +16,7 @@ else
 end
 
 -- File operations
-keymap('n', '<leader>w', '<cmd>write<cr>', { desc = 'Save file', table.unpack(opts) })
+keymap('n', '<leader>w', '<cmd>write<cr>', vim.tbl_extend('force', opts, { desc = 'Save file' }))
 keymap('n', '<leader>e', '<cmd>NvimTreeToggle<cr>', { desc = 'Toggle file explorer' })
 keymap('n', '<leader>tf', '<cmd>NvimTreeFindFile<cr>', { desc = 'Find file in tree' })
 
@@ -38,3 +38,15 @@ keymap('n', '<Char-0xAF>', '<cmd>BufferClose<cr>', opts)
 keymap('n', '<Char-0xA1>', '<cmd>NvimTreeFindFile<cr>', opts)
 keymap('n', '<Char-0xA2>', '<cmd>Trouble diagnostics toggle<cr>', opts)
 keymap('n', '<Char-0xA3>', '<cmd>Trouble diagnostics toggle<cr>', opts)
+
+-- Linux / Universal terminal compatibility bindings
+keymap('n', '<C-s>', '<cmd>write<cr>', opts)
+keymap('n', '<M-e>', '<C-e>', opts)
+keymap('n', '<M-y>', '<C-y>', opts)
+keymap('n', '<M-h>', '<cmd>BufferPrevious<cr>', opts)
+keymap('n', '<M-l>', '<cmd>BufferNext<cr>', opts)
+keymap('n', '<M-w>', '<cmd>BufferClose<cr>', opts)
+keymap('n', '<M-t>', '<cmd>NvimTreeFindFile<cr>', opts)
+keymap('n', '<M-[>', '<cmd>Trouble diagnostics toggle<cr>', opts)
+keymap('n', '<M-]>', '<cmd>Trouble diagnostics toggle<cr>', opts)
+

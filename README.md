@@ -110,18 +110,23 @@ dotfiles/
 
 ---
 
-### 🖥️ Legacy macOS / Terminal Hex Bindings (Compatibility)
+### 🖥️ macOS & Linux Terminal Compatibility Bindings
 
-| Shortcut | Action |
-|---|---|
-| `<Char-0xAA>` | Save file (`:write`) |
-| `<Char-0xAD>` | Previous buffer tab |
-| `<Char-0xAE>` | Next buffer tab |
-| `<Char-0xAF>` | Close buffer tab |
-| `<Char-0xA1>` | Find file in tree |
-| `<Char-0xA2>` / `<Char-0xA3>` | Toggle diagnostics panel |
+For quick navigation and operations, standard modifier keybinds are configured using Hex characters (for macOS GUI terminals) and standard modifier codes (for Linux/Universal terminals):
+
+| Action | macOS Shortcut (Hex Map) | Linux/Universal Shortcut | Neovim Keymap |
+|---|---|---|---|
+| Save file (`:write`) | `Cmd + S` (`<Char-0xAA>`) | `Ctrl + S` | `<C-s>` / `<Char-0xAA>` |
+| Scroll Down | `Cmd + E` (`<Char-0xAB>`) | `Alt + E` | `<M-e>` / `<Char-0xAB>` |
+| Scroll Up | `Cmd + Y` (`<Char-0xAC>`) | `Alt + Y` | `<M-y>` / `<Char-0xAC>` |
+| Previous buffer tab | `Cmd + H` (`<Char-0xAD>`) | `Alt + H` | `<M-h>` / `<Char-0xAD>` |
+| Next buffer tab | `Cmd + L` (`<Char-0xAE>`) | `Alt + L` | `<M-l>` / `<Char-0xAE>` |
+| Close current buffer tab | `Cmd + W` (`<Char-0xAF>`) | `Alt + W` | `<M-w>` / `<Char-0xAF>` |
+| Find active file in tree | `Cmd + T` (`<Char-0xA1>`) | `Alt + T` | `<M-t>` / `<Char-0xA1>` |
+| Toggle diagnostics panel | `Cmd + [` / `Cmd + ]` (`<Char-0xA2>`/`0xA3`) | `Alt + [` / `Alt + ]` | `<M-[>` / `<M-]>` or `<Char-0xA2>` / `0xA3` |
 
 ---
+
 
 ## 🛠️ Installation & Setup
 
