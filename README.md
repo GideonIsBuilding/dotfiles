@@ -36,97 +36,20 @@ dotfiles/
 
 ---
 
-## ⌨️ Keybindings Reference
+## 🔌 Plugin Management (vim-plug)
 
-**Leader Key**: `<Space>`
+Plugins are managed using [vim-plug](https://github.com/junegunn/vim-plug) and declared inside [init.lua](file:///Users/galosikhena/.config/nvim/init.lua). 
 
-### 🧭 Navigation & Pane Management (WezTerm ↔ Neovim)
+To manage your plugins, open Neovim and run the following commands:
 
-| Shortcut | Scope | Action |
-|---|---|---|
-| `Ctrl+h` | WezTerm / Neovim | Focus left pane / window |
-| `Ctrl+j` | WezTerm / Neovim | Focus down pane / window |
-| `Ctrl+k` | WezTerm / Neovim | Focus up pane / window |
-| `Ctrl+l` | WezTerm / Neovim | Focus right pane / window |
-| `Ctrl+Shift+\|` | WezTerm | Split terminal pane horizontally |
-| `Ctrl+Shift+-` | WezTerm | Split terminal pane vertically |
+| Command | Action |
+|---|---|
+| `:PlugInstall` | Installs all declared plugins in your configuration |
+| `:PlugUpdate` | Updates all currently installed plugins |
+| `:PlugClean` | Uninstalls any plugins that were removed from [init.lua](file:///Users/galosikhena/.config/nvim/init.lua) |
+| `:PlugStatus` | Shows the status of your plugins |
 
 ---
-
-### 📁 File Tree & Buffer Tabs
-
-| Shortcut | Scope | Action |
-|---|---|---|
-| `<Space>e` | Normal | Toggle file explorer tree (`nvim-tree`) |
-| `<Space>tf` | Normal | Find current active file in tree |
-| `[b` | Normal | Switch to previous buffer tab |
-| `]b` | Normal | Switch to next buffer tab |
-| `<Space>bd` | Normal | Close current buffer tab |
-
----
-
-### 🔍 Search & Fuzzy Finder (`fzf-lua`)
-
-| Shortcut | Scope | Action |
-|---|---|---|
-| `<Space>f` | Normal | Search files by name |
-| `<Space>g` | Normal | Live grep text in project |
-
----
-
-### 💡 LSP & Diagnostics
-
-| Shortcut | Scope | Action |
-|---|---|---|
-| `K` | Normal (LSP) | Hover documentation |
-| `gd` | Normal (LSP) | Go to definition |
-| `gr` | Normal (LSP) | Show references |
-| `<Space>rn` | Normal (LSP) | Rename symbol |
-| `<Space>f` | Normal (LSP) | Format buffer |
-| `<Space>e` | Normal (LSP) | Open diagnostic float window |
-| `[d` / `]d` | Normal (LSP) | Jump to previous / next diagnostic |
-| `<Space>xx` | Normal | Toggle `Trouble` diagnostics panel |
-
----
-
-### ⚙️ Auto-Completion (`nvim-cmp`)
-
-| Shortcut | Mode | Action |
-|---|---|---|
-| `<Tab>` | Insert / Select | Next completion item / snippet field |
-| `<S-Tab>` | Insert / Select | Previous completion item / snippet field |
-| `<CR>` | Insert | Confirm selected completion item |
-| `<C-Space>` | Insert | Trigger completion popup manually |
-| `<C-e>` | Insert | Abort / cancel completion popup |
-| `<C-f>` / `<C-b>` | Insert | Scroll completion documentation down / up |
-
----
-
-### 💻 Integrated Terminal (`toggleterm`)
-
-| Shortcut | Scope | Action |
-|---|---|---|
-| `Ctrl+\` | Normal / Terminal | Toggle integrated terminal panel |
-
----
-
-### 🖥️ macOS & Linux Terminal Compatibility Bindings
-
-For quick navigation and operations, standard modifier keybinds are configured using Hex characters (for macOS GUI terminals) and standard modifier codes (for Linux/Universal terminals):
-
-| Action | macOS Shortcut (Hex Map) | Linux/Universal Shortcut | Neovim Keymap |
-|---|---|---|---|
-| Save file (`:write`) | `Cmd + S` (`<Char-0xAA>`) | `Ctrl + S` | `<C-s>` / `<Char-0xAA>` |
-| Scroll Down | `Cmd + E` (`<Char-0xAB>`) | `Alt + E` | `<M-e>` / `<Char-0xAB>` |
-| Scroll Up | `Cmd + Y` (`<Char-0xAC>`) | `Alt + Y` | `<M-y>` / `<Char-0xAC>` |
-| Previous buffer tab | `Cmd + H` (`<Char-0xAD>`) | `Alt + H` | `<M-h>` / `<Char-0xAD>` |
-| Next buffer tab | `Cmd + L` (`<Char-0xAE>`) | `Alt + L` | `<M-l>` / `<Char-0xAE>` |
-| Close current buffer tab | `Cmd + W` (`<Char-0xAF>`) | `Alt + W` | `<M-w>` / `<Char-0xAF>` |
-| Find active file in tree | `Cmd + T` (`<Char-0xA1>`) | `Alt + T` | `<M-t>` / `<Char-0xA1>` |
-| Toggle diagnostics panel | `Cmd + [` / `Cmd + ]` (`<Char-0xA2>`/`0xA3`) | `Alt + [` / `Alt + ]` | `<M-[>` / `<M-]>` or `<Char-0xA2>` / `0xA3` |
-
----
-
 
 ## 🛠️ Installation & Setup
 
@@ -144,4 +67,4 @@ For quick navigation and operations, standard modifier keybinds are configured u
    ```
 
 3. **Install Plugins**:
-   Open Neovim and run `:PlugInstall`. `vim-plug` will automatically bootstrap if not present.
+   Open Neovim and run `:PlugInstall`. `vim-plug` will automatically bootstrap if it is not present on your system.
