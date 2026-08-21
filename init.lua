@@ -33,6 +33,8 @@ Plug('ibhagwan/fzf-lua', {['branch'] = 'main'})
 Plug('akinsho/toggleterm.nvim')
 Plug('folke/trouble.nvim')
 Plug('mrjones2014/smart-splits.nvim')
+Plug('williamboman/mason.nvim')
+Plug('williamboman/mason-lspconfig.nvim')
 
 vim.call('plug#end')
 
