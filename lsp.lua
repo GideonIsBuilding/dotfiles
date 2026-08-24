@@ -50,6 +50,10 @@ vim.lsp.config('marksman', {
     capabilities = capabilities,
 })
 
+vim.lsp.config('pyright', {
+    capabilities = capabilities,
+})
+
 -- 2. Setup Mason & Mason-lspconfig
 local has_mason, mason = pcall(require, "mason")
 local has_mason_lspconfig, mason_lspconfig = pcall(require, "mason-lspconfig")
@@ -67,6 +71,7 @@ if has_mason_lspconfig then
       "yamlls",         -- YAML / Kubernetes / GitHub Actions
       "jsonls",         -- JSON
       "marksman",       -- Markdown
+      "pyright",        -- Python
     }
   })
 end

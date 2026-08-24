@@ -73,6 +73,7 @@ A complete reference of the standard Vim editing commands and your custom keymap
 | Shortcut | Scope | Action |
 |---|---|---|
 | `Ctrl+\` | Normal / Terminal | Toggle integrated terminal panel |
+| `<Space>k` | Normal | Toggle K9s floating terminal |
 
 ---
 
