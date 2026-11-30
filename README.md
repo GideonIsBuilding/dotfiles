@@ -30,7 +30,8 @@ dotfiles/
 ├── lua_line.lua         # lualine status bar options
 ├── telescope_config.lua # fzf-lua keybindings (files & live grep)
 ├── toggleterm_config.lua# Integrated floating/horizontal terminal & K9s toggle
-└── treesitter.lua       # Treesitter syntax highlighting config
+├── treesitter.lua       # Treesitter syntax highlighting config
+└── wezterm.lua          # WezTerm terminal, tab, and keybinding configuration
 ```
 
 *Note: `~/.config/nvim` symlinks to this `dotfiles` directory, and `~/.config/wezterm/wezterm.lua` configures WezTerm.*

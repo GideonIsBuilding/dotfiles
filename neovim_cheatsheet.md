@@ -17,6 +17,22 @@ A complete reference of the standard Vim editing commands and your custom keymap
 
 ---
 
+## 🗂️ WezTerm Tabs & Shell Navigation
+
+| Shortcut | Scope | Action |
+|---|---|---|
+| `Cmd+T` / `Cmd+Shift+T` | Outside nvim / Always | Open new WezTerm tab |
+| `Cmd+W` / `Cmd+Shift+W` | Outside nvim / Always | Close current WezTerm tab (with confirmation) |
+| `Cmd+H` / `Cmd+L` | Outside nvim | Switch to previous / next WezTerm tab |
+| `Cmd+Shift+H` / `Cmd+Shift+L` | Always | Switch to previous / next WezTerm tab (also `Cmd+Shift+[` / `]`) |
+| `Cmd+Shift+←` / `Cmd+Shift+→` | Always | Reorder current WezTerm tab left / right |
+| `Cmd+Shift+R` | Always | Rename current WezTerm tab |
+| `Cmd+1`–`8` / `Cmd+9` | Always | Jump to tab 1–8 / last tab |
+| `Option+←` / `Option+→` | Shell | Jump backward / forward by word (`\x1bb` / `\x1bf`) |
+| `Left Option+Backspace` / `Left Option+D` | Shell | Delete word backward / forward (Right Option stays for special characters) |
+
+---
+
 ## 📁 File Tree & Buffer Tabs
 
 | Shortcut | Scope | Action |
@@ -79,7 +95,7 @@ A complete reference of the standard Vim editing commands and your custom keymap
 
 ## 🖥️ macOS & Linux Terminal Compatibility Bindings
 
-For quick navigation and operations, standard modifier keybinds are configured using Hex characters (for macOS GUI terminals) and standard modifier codes (for Linux/Universal terminals):
+For quick navigation and operations, standard modifier keybinds are configured using Hex characters (for macOS GUI terminals) and standard modifier codes (for Linux/Universal terminals). Outside Neovim, `Cmd+T/W/H/L` fall back to WezTerm tab actions; on macOS, `Left Option` also acts as `Alt` (`<M-...>`):
 
 | Action | macOS Shortcut (Hex Map) | Linux/Universal Shortcut | Neovim Keymap |
 |---|---|---|---|
